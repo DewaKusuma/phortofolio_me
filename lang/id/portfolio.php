@@ -1,0 +1,55 @@
+<?php
+
+return [
+    'nav' => [
+        'home' => 'Beranda',
+        'about' => 'Tentang',
+        'experience' => 'Pengalaman',
+        'projects' => 'Karya Pilihan',
+        'qa' => 'Quality Assurance',
+        'resume' => 'Resume',
+        'contact' => 'Kontak',
+        'menu' => 'Indeks',
+        'close' => 'Tutup',
+    ],
+    'hero' => [
+        'resume' => 'Resume / CV',
+        'scroll' => 'Gulir',
+    ],
+    'sections' => [
+        'intro_index' => '01 / PENGANTAR',
+        'work_index' => '02 / KARYA PILIHAN',
+        'experience_index' => '03 / PERJALANAN KARIER',
+        'skills_index' => '04 / KAPABILITAS TEKNIS',
+        'qa_index' => '05 / PRAKTIK QUALITY ASSURANCE',
+        'education_index' => '06 / PENDIDIKAN & LATAR BELAKANG',
+        'contact_index' => '07 / KONTAK',
+    ],
+    'cta' => [
+        'read_more' => 'Tentang & Latar Belakang',
+        'view_case_study' => 'Lihat Studi Kasus',
+        'all_projects' => 'Semua Proyek',
+        'all_experience' => 'Arsip Pengalaman Lengkap',
+        'qa_practice' => 'Jelajahi Praktik QA',
+        'download_cv' => 'Unduh CV',
+        'send_message' => 'Kirim Pesan',
+        'back_to_top' => 'Kembali ke Atas',
+    ],
+    'contact' => [
+        'headline_line1' => 'Mari bangun',
+        'headline_line2' => 'sesuatu yang bermakna.',
+        'name' => 'Nama Lengkap',
+        'email' => 'Alamat Email',
+        'subject' => 'Subjek',
+        'message' => 'Pesan',
+        'success' => 'Terima kasih. Pesan Anda telah diterima.',
+    ],
+    'status' => [
+        'completed' => 'Selesai',
+        'in_development' => 'Dalam Pengembangan',
+        'maintenance' => 'Pemeliharaan',
+        'former' => 'Mantan Karyawan',
+        'verified' => 'Terverifikasi',
+        'illustrative' => 'Contoh Ilustratif',
+    ],
+];

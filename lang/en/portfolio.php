@@ -1,0 +1,55 @@
+<?php
+
+return [
+    'nav' => [
+        'home' => 'Home',
+        'about' => 'About',
+        'experience' => 'Experience',
+        'projects' => 'Selected Work',
+        'qa' => 'Quality Assurance',
+        'resume' => 'Resume',
+        'contact' => 'Contact',
+        'menu' => 'Index',
+        'close' => 'Close',
+    ],
+    'hero' => [
+        'resume' => 'Resume / CV',
+        'scroll' => 'Scroll',
+    ],
+    'sections' => [
+        'intro_index' => '01 / INTRODUCTION',
+        'work_index' => '02 / SELECTED WORK',
+        'experience_index' => '03 / CAREER JOURNEY',
+        'skills_index' => '04 / TECHNICAL CAPABILITIES',
+        'qa_index' => '05 / QUALITY ASSURANCE PRACTICE',
+        'education_index' => '06 / EDUCATION & BACKGROUND',
+        'contact_index' => '07 / CONTACT',
+    ],
+    'cta' => [
+        'read_more' => 'About & Background',
+        'view_case_study' => 'View Case Study',
+        'all_projects' => 'All Projects',
+        'all_experience' => 'Full Experience Archive',
+        'qa_practice' => 'Explore QA Practice',
+        'download_cv' => 'Download CV',
+        'send_message' => 'Send Message',
+        'back_to_top' => 'Back to Top',
+    ],
+    'contact' => [
+        'headline_line1' => "Let's build",
+        'headline_line2' => 'something meaningful.',
+        'name' => 'Full Name',
+        'email' => 'Email Address',
+        'subject' => 'Subject',
+        'message' => 'Message',
+        'success' => 'Thank you. Your message has been received.',
+    ],
+    'status' => [
+        'completed' => 'Completed',
+        'in_development' => 'In Development',
+        'maintenance' => 'Maintenance',
+        'former' => 'Former Employee',
+        'verified' => 'Verified',
+        'illustrative' => 'Illustrative Example',
+    ],
+];

@@ -5,6 +5,9 @@
 @section('content')
 <section class="editorial-section">
     <div class="container">
+        <div class="mb-8">
+            <a href="{{ url()->previous() !== url()->current() ? url()->previous() : route('home') }}" class="link-underline">← {{ __('portfolio.nav.home') }}</a>
+        </div>
         <div class="flex flex-wrap justify-between items-end gap-4 mb-12">
             <div>
                 <span class="meta-label">CURRICULUM VITAE</span>

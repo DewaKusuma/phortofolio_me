@@ -106,6 +106,101 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
+        $otherExperiences = [
+            [
+                'company' => 'CV. JAMES PRODUCTIONS',
+                'position_en' => 'Admin Accounting',
+                'position_id' => 'Admin Accounting',
+                'employment_type' => 'full_time',
+                'employment_status' => 'former',
+                'location' => 'Bali, Indonesia',
+                'start_date' => 'September 2023',
+                'end_date' => 'Agustus 2026',
+                'is_current' => false,
+                'summary_en' => 'Handled company accounting administration, including recording company revenue, accounts receivable, and employee attendance.',
+                'summary_id' => 'Menangani administrasi akuntansi perusahaan, meliputi pendataan omset perusahaan, pendataan piutang, dan pendataan absensi pegawai.',
+                'technologies' => 'Accounting, Excel, Financial Administration',
+                'display_order' => 2,
+                'responsibilities' => [
+                    ['Accounting', 'Recorded and tracked daily/monthly company revenue.', 'Mendata omset perusahaan secara berkala.'],
+                    ['Receivables', 'Monitored and recorded customer accounts receivable.', 'Mendata dan memantau piutang perusahaan.'],
+                    ['HR Admin', 'Managed and recorded employee attendance.', 'Mendata absen pegawai.'],
+                ],
+            ],
+            [
+                'company' => 'Komisi Informasi Provinsi Bali',
+                'position_en' => 'Database Management Intern',
+                'position_id' => 'Magang Pengelolaan Database',
+                'employment_type' => 'internship',
+                'employment_status' => 'former',
+                'location' => 'Bali, Indonesia',
+                'start_date' => 'Agustus 2024',
+                'end_date' => 'Oktober 2024',
+                'is_current' => false,
+                'summary_en' => 'Completed an internship focused on managing, organizing, and maintaining institutional databases.',
+                'summary_id' => 'Menjalani program magang dengan fokus pada pengelolaan, pengorganisasian, dan pemeliharaan database.',
+                'technologies' => 'Database Management, SQL, Data Entry',
+                'display_order' => 3,
+                'responsibilities' => [
+                    ['Database', 'Managed and maintained institutional database records.', 'Mengelola database instansi.'],
+                ],
+            ],
+            [
+                'company' => 'HARRIS HOTEL TUBAN',
+                'position_en' => 'IT Engineering',
+                'position_id' => 'Engineering IT',
+                'employment_type' => 'full_time',
+                'employment_status' => 'former',
+                'location' => 'Tuban, Bali, Indonesia',
+                'start_date' => 'September 2022',
+                'end_date' => 'September 2023',
+                'is_current' => false,
+                'summary_en' => 'Worked as IT Engineering supporting hotel IT infrastructure, hardware, network, and daily technical operations.',
+                'summary_id' => 'Bekerja sebagai Engineering IT yang mendukung infrastruktur TI hotel, perangkat keras, jaringan, dan operasional teknis harian.',
+                'technologies' => 'IT Support, Networking, Hardware Maintenance',
+                'display_order' => 4,
+                'responsibilities' => [
+                    ['IT Engineering', 'Maintained hotel IT systems, networks, and hardware.', 'Menangani pemeliharaan sistem TI, jaringan, dan perangkat keras hotel.'],
+                ],
+            ],
+            [
+                'company' => 'INDIHOME',
+                'position_en' => 'WiFi Network Server Intern (PKL)',
+                'position_id' => 'PKL Penanganan Server Jaringan WiFi',
+                'employment_type' => 'internship',
+                'employment_status' => 'former',
+                'location' => 'Bali, Indonesia',
+                'start_date' => 'Juli 2021',
+                'end_date' => 'Juli 2021',
+                'is_current' => false,
+                'summary_en' => 'Field work practice (PKL) in handling WiFi network servers and connectivity troubleshooting.',
+                'summary_id' => 'Praktik Kerja Lapangan (PKL) pada bidang penanganan server jaringan WiFi dan troubleshooting konektivitas.',
+                'technologies' => 'WiFi Network Server, Networking, Troubleshooting',
+                'display_order' => 5,
+                'responsibilities' => [
+                    ['Networking', 'Assisted in handling WiFi network servers.', 'Pada bidang penanganan server jaringan WiFi (PKL).'],
+                ],
+            ],
+        ];
+
+        foreach ($otherExperiences as $expData) {
+            $resps = $expData['responsibilities'];
+            unset($expData['responsibilities']);
+            $exp = Experience::updateOrCreate(
+                ['company' => $expData['company']],
+                array_merge($expData, ['is_published' => true])
+            );
+            $exp->responsibilities()->delete();
+            foreach ($resps as $idx => $item) {
+                $exp->responsibilities()->create([
+                    'category' => $item[0],
+                    'description_en' => $item[1],
+                    'description_id' => $item[2],
+                    'display_order' => $idx + 1,
+                ]);
+            }
+        }
+
         $skillCategories = [
             [
                 'slug' => 'frontend-development',
@@ -199,6 +294,8 @@ class DatabaseSeeder extends Seeder
                 'role_id' => 'Software Quality Assurance',
                 'technology_stack' => 'Postman, REST API, Web & Android Testing, ClickUp, SQL',
                 'status' => 'completed',
+                'live_url' => 'https://oudpedia.com/',
+                'cover_image' => 'assets/images/projects/oudpedia-platform.png',
                 'layout_variant' => 'featured_large',
                 'is_featured' => true,
                 'display_order' => 1,
@@ -216,6 +313,7 @@ class DatabaseSeeder extends Seeder
                 'role_id' => 'Web Developer',
                 'technology_stack' => 'Laravel, PHP, Blade, Vite, MySQL',
                 'status' => 'in_development',
+                'cover_image' => 'assets/images/projects/website-desa-cemagi.png',
                 'layout_variant' => 'featured_offset',
                 'is_featured' => true,
                 'display_order' => 2,
@@ -233,6 +331,7 @@ class DatabaseSeeder extends Seeder
                 'role_id' => 'Web Developer',
                 'technology_stack' => 'Laravel, PHP, Tailwind CSS, Vite',
                 'status' => 'in_development',
+                'cover_image' => 'assets/images/projects/bali-biza-website.png',
                 'layout_variant' => 'featured_wide',
                 'is_featured' => true,
                 'display_order' => 3,
@@ -248,7 +347,8 @@ class DatabaseSeeder extends Seeder
                 'role_id' => 'Web Developer',
                 'technology_stack' => 'HTML, CSS, JavaScript, Netlify',
                 'status' => 'completed',
-                'live_url' => 'https://main--sweet-pastelito-0b54af.netlify.app/index.html',
+                'live_url' => 'https://main--sweet-pastelito-0b54af.netlify.app/',
+                'cover_image' => 'assets/images/projects/sweet-pastelito.png',
                 'layout_variant' => 'standard',
                 'is_featured' => false,
                 'display_order' => 4,
@@ -265,6 +365,7 @@ class DatabaseSeeder extends Seeder
                 'technology_stack' => 'HTML, CSS, JavaScript',
                 'status' => 'completed',
                 'live_url' => 'https://puramahagotratirtaharum.com/',
+                'cover_image' => 'assets/images/projects/pura-maha-gotra-tirta-harum.png',
                 'layout_variant' => 'standard',
                 'is_featured' => false,
                 'display_order' => 5,
@@ -280,6 +381,7 @@ class DatabaseSeeder extends Seeder
                 'role_id' => 'Dukungan Teknis & Basis Data',
                 'technology_stack' => 'MySQL, SQL, WordPress Schema',
                 'status' => 'completed',
+                'cover_image' => 'assets/images/projects/wordpress-database-management.png',
                 'layout_variant' => 'standard',
                 'is_featured' => false,
                 'display_order' => 6,

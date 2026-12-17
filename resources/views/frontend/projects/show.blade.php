@@ -7,11 +7,17 @@
 <article class="editorial-section">
     <div class="container">
         <div class="mb-8">
-            <a href="{{ route('projects.index') }}" class="link-underline">← {{ __('portfolio.cta.all_projects') }}</a>
+            <a href="{{ url()->previous() !== url()->current() ? url()->previous() : route('projects.index') }}" class="link-underline">← {{ __('portfolio.cta.all_projects') }}</a>
         </div>
 
         <span class="meta-label">{{ $project->category?->localized('name') }} — {{ __('portfolio.status.' . $project->status) }}</span>
         <h1 class="section-heading mt-3 mb-8">{{ $project->localized('title') }}</h1>
+
+        @if($project->cover_image)
+        <div class="mb-10 overflow-hidden border" style="border-color: var(--color-border);">
+            <img src="{{ asset($project->cover_image) }}" alt="{{ $project->localized('title') }}" class="w-full max-h-[520px] object-cover">
+        </div>
+        @endif
 
         <div class="editorial-grid border-t border-b py-6 mb-12" style="border-color: var(--color-border);">
             <div class="col-span-4 lg:col-span-3">

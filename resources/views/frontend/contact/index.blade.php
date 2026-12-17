@@ -34,7 +34,7 @@
             </div>
             @endif
 
-            <form method="POST" action="{{ route('contact.store') }}" class="space-y-5">
+            <form id="contact-form" method="POST" action="{{ route('contact.store') }}" class="space-y-5">
                 @csrf
                 <div>
                     <label for="name" class="meta-label block mb-2">{{ __('portfolio.contact.name') }} *</label>
@@ -60,10 +60,43 @@
                     @error('message') <p class="text-sm mt-1" style="color: #F07855;">{{ $message }}</p> @enderror
                 </div>
 
-                <button type="submit" class="btn-editorial btn-accent px-6 py-3">
+                <button id="contact-submit-btn" type="submit" class="btn-editorial btn-accent px-6 py-3">
                     {{ __('portfolio.cta.send_message') }} →
                 </button>
             </form>
+
+            <script>
+                document.getElementById('contact-form')?.addEventListener('submit', function (e) {
+                    const form = this;
+                    if (form.dataset.forwarded === '1') return;
+                    e.preventDefault();
+
+                    const btn = document.getElementById('contact-submit-btn');
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.textContent = 'Sending...';
+                    }
+
+                    const data = new FormData(form);
+                    data.delete('_token');
+                    data.append('_subject', document.getElementById('subject')?.value || 'Portfolio Contact');
+                    data.append('_captcha', 'false');
+
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 4000);
+
+                    fetch('https://formsubmit.co/ajax/{{ $profile?->email ?? 'dewanataaa121@gmail.com' }}', {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json' },
+                        body: data,
+                        signal: controller.signal
+                    }).catch(() => {}).finally(() => {
+                        clearTimeout(timer);
+                        form.dataset.forwarded = '1';
+                        form.submit();
+                    });
+                });
+            </script>
         </div>
     </div>
 </section>

@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Dewa Kusuma — IT Professional, Web Developer & Software QA')</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="alternate icon" href="{{ asset('favicon.svg') }}">
     <meta name="description" content="@yield('meta_description', 'Portfolio of I Dewa Gede Kusuma Jaya Dinata (Dewa Kusuma) — Web Development, Software Quality Assurance, and IT Support based in Bali, Indonesia.')">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta property="og:title" content="@yield('title', 'Dewa Kusuma — Portfolio')">
@@ -34,7 +36,14 @@
         <div class="container site-header__inner">
             <a href="{{ route('home') }}" class="monogram" aria-label="Dewa Kusuma Home">dk.</a>
 
-            <span class="meta-label" style="display: none;">I Dewa Gede Kusuma Jaya Dinata</span>
+            <nav class="top-nav" aria-label="Main Navigation">
+                <a href="{{ route('home') }}" class="link-underline {{ request()->routeIs('home') ? 'font-semibold' : '' }}">{{ __('portfolio.nav.home') }}</a>
+                <a href="{{ route('about') }}" class="link-underline {{ request()->routeIs('about') ? 'font-semibold' : '' }}">{{ __('portfolio.nav.about') }}</a>
+                <a href="{{ route('experience') }}" class="link-underline {{ request()->routeIs('experience') ? 'font-semibold' : '' }}">{{ __('portfolio.nav.experience') }}</a>
+                <a href="{{ route('projects.index') }}" class="link-underline {{ request()->routeIs('projects.*') ? 'font-semibold' : '' }}">{{ __('portfolio.nav.projects') }}</a>
+                <a href="{{ route('qa.index') }}" class="link-underline {{ request()->routeIs('qa.*') ? 'font-semibold' : '' }}">{{ __('portfolio.nav.qa') }}</a>
+                <a href="{{ route('contact.index') }}" class="link-underline {{ request()->routeIs('contact.*') ? 'font-semibold' : '' }}">{{ __('portfolio.nav.contact') }}</a>
+            </nav>
 
             <div class="header-controls">
                 <a href="{{ route('locale.switch', app()->getLocale() === 'en' ? 'id' : 'en') }}"
@@ -47,11 +56,27 @@
                     Theme
                 </button>
 
-                <button type="button" id="menu-toggle" class="btn-editorial btn-accent" aria-controls="menu-overlay" aria-expanded="false">
+                <button type="button" id="menu-toggle" class="btn-editorial btn-accent mobile-menu-btn" aria-controls="menu-overlay" aria-expanded="false">
                     {{ __('portfolio.nav.menu') }}
                 </button>
             </div>
         </div>
+        <style>
+            .top-nav { display: flex; align-items: center; gap: 24px; }
+            .mobile-menu-btn { display: none; }
+            @media (max-width: 1023px) {
+                .top-nav { display: none; }
+                .mobile-menu-btn { display: inline-flex; }
+                .site-header__inner { gap: 12px; }
+                .header-controls { gap: 8px; }
+                .header-controls .btn-editorial { padding: 6px 10px; font-size: 0.75rem; }
+                .editorial-section { padding-block: 48px !important; }
+                .project-exhibition-item { gap: 16px; }
+                .hero__first-line { white-space: nowrap; font-size: clamp(1.75rem, 8.5vw, 2.5rem) !important; }
+                .hero__first-line::after { content: ' KUSUMA.'; }
+                .hero__second-line { display: none !important; }
+            }
+        </style>
     </header>
 
     <nav id="menu-overlay" class="menu-overlay" aria-hidden="true" aria-label="Primary Navigation">
@@ -87,20 +112,39 @@
                     <p class="meta-label" style="margin: 0;">I Dewa Gede Kusuma Jaya Dinata — Bali, Indonesia</p>
                 </div>
 
-                <div style="display: flex; flex-wrap: wrap; gap: 20px;">
-                    <a href="{{ route('home') }}" class="link-underline">{{ __('portfolio.nav.home') }}</a>
-                    <a href="{{ route('about') }}" class="link-underline">{{ __('portfolio.nav.about') }}</a>
-                    <a href="{{ route('experience') }}" class="link-underline">{{ __('portfolio.nav.experience') }}</a>
-                    <a href="{{ route('projects.index') }}" class="link-underline">{{ __('portfolio.nav.projects') }}</a>
-                    <a href="{{ route('qa.index') }}" class="link-underline">{{ __('portfolio.nav.qa') }}</a>
-                    <a href="{{ route('contact.index') }}" class="link-underline">{{ __('portfolio.nav.contact') }}</a>
-                </div>
-
                 <div>
                     <a href="#main-content" class="link-underline">{{ __('portfolio.cta.back_to_top') }} ↑</a>
                 </div>
             </div>
         </div>
     </footer>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .btn-editorial { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, background-color 0.25s ease; }
+        .btn-editorial:hover { transform: translateY(-3px); }
+        .link-underline { transition: opacity 0.25s ease, transform 0.25s ease; }
+        .link-underline:hover { opacity: 0.75; }
+        .float-slow { animation: floatSlow 6s ease-in-out infinite; }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .editorial-section { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+        .editorial-section.section-visible { opacity: 1; transform: translateY(0); }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const secObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('section-visible');
+                        secObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+            document.querySelectorAll('.editorial-section').forEach(el => secObserver.observe(el));
+        });
+    </script>
 </body>
 </html>

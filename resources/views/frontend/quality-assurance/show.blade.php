@@ -6,7 +6,7 @@
 <article class="editorial-section">
     <div class="container max-w-3xl">
         <div class="mb-8">
-            <a href="{{ route('qa.index') }}" class="link-underline">← {{ __('portfolio.nav.qa') }}</a>
+            <a href="{{ url()->previous() !== url()->current() ? url()->previous() : route('qa.index') }}" class="link-underline">← {{ __('portfolio.nav.qa') }}</a>
         </div>
 
         <span class="meta-label">{{ $qaCase->is_example ? __('portfolio.status.illustrative') : __('portfolio.status.verified') }}</span>
